@@ -36,44 +36,46 @@
     .nav-link:hover {
       color: #ff9800 !important;
     }
-.main-container {
-  display: flex;
-  justify-content: flex-start; /* Changed from center to start */
-  margin-top: 20px;
-  padding: 20px 20px 20px 100px; /* Added left padding */
-}
 
-.container {
-  flex: 0 0 450px; /* Made width more precise */
-  background-color: #fff;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-  margin-right: 300px; /* Pulls right container closer */
-}
+    .main-container {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 20px;
+      padding: 20px 20px 20px 100px;
+    }
 
-.tasks-panel {
-  flex: 0 0 550px; /* Made width more precise */
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  position: relative;
-  left: -80px; /* Final position adjustment */
-}
+    .container {
+      flex: 0 0 450px;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      margin-right: 300px;
+    }
 
-@media (max-width: 1000px) {
-  .main-container {
-    flex-direction: column;
-    padding: 20px; /* Reset padding for mobile */
-  }
-  .container, .tasks-panel {
-    width: 100%;
-    margin-right: 0;
-    left: 0;
-  }
-}
+    .tasks-panel {
+      flex: 0 0 550px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      position: relative;
+      left: -80px;
+    }
+
+    @media (max-width: 1000px) {
+      .main-container {
+        flex-direction: column;
+        padding: 20px;
+      }
+      .container, .tasks-panel {
+        width: 100%;
+        margin-right: 0;
+        left: 0;
+      }
+    }
+
     body.dark-mode .container {
       background-color: #1e1e1e;
     }
@@ -91,12 +93,6 @@
       background-color: #e68900;
     }
 
-    ul.list-group li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
     .completed {
       text-decoration: line-through;
       color: gray;
@@ -106,19 +102,6 @@
       color: white;
       text-decoration: none;
       margin-left: 20px;
-    }
-
-    .theme-toggle {
-      background: none;
-      border: none;
-      color: white;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    /* Dropdown button styling */
-    .dropdown-toggle::after {
-      display: none;
     }
 
     body.dark-mode .tasks-panel {
@@ -134,17 +117,6 @@
     #searchInput {
       max-width: 500px;
       margin: 0 auto;
-    }
-
-    @media (max-width: 1000px) {
-      .main-container {
-        flex-direction: column;
-        align-items: center;
-      }
-      .container, .tasks-panel {
-        width: 100%;
-        max-width: 100%;
-      }
     }
   </style>
 </head>
@@ -162,7 +134,6 @@
             <a href="index.html">Home</a>
             <a href="generate.html">Generate Time Table</a>
             <a href="dictionary.html">Dictionary</a>
-           
           </div>
         </ul>
       </div>
@@ -172,14 +143,13 @@
   <!-- Header -->
   <div class="header text-center mt-4">
     <h1>📝 To-Do List</h1>
-    <input type="text" id="searchInput" placeholder="Search task..." oninput="searchTasks()" class="form-control mt-2"/>
+    <input type="text" id="searchInput" placeholder="Search task..." class="form-control mt-2"/>
   </div>
 
   <!-- Main Content -->
   <div class="main-container">
     <!-- Input Container -->
     <div class="container">
-      <!-- Inputs -->
       <div class="inputs d-flex flex-column gap-2">
         <select id="category" class="form-select">
           <option value="health">Health</option>
@@ -196,7 +166,7 @@
           <option value="high">High Priority</option>
         </select>
 
-        <button class="add-task btn btn-primary" onclick="addTask(this)">Add Task</button>
+        <button id="addTaskBtn" class="btn btn-primary">Add Task</button>
       </div>
     </div>
 
@@ -217,22 +187,20 @@
         <tbody id="taskBody"></tbody>
       </table>
 
-      <!-- Dropdown Menu for Filters & Controls -->
       <div class="dropdown mt-3">
         <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="optionsMenu" data-bs-toggle="dropdown" aria-expanded="false">
           <i class="bi bi-three-dots"></i>
         </button>
         <ul class="dropdown-menu" aria-labelledby="optionsMenu">
-          <li><a class="dropdown-item" href="#" onclick="filterTasks('all')">Show All Tasks</a></li>
-          <li><a class="dropdown-item" href="#" onclick="filterTasks('completed')">Completed Tasks</a></li>
-          <li><a class="dropdown-item" href="#" onclick="filterTasks('incomplete')">Incomplete Tasks</a></li>
+          <li><a class="dropdown-item filter-btn" href="#" data-filter="all">Show All Tasks</a></li>
+          <li><a class="dropdown-item filter-btn" href="#" data-filter="completed">Completed Tasks</a></li>
+          <li><a class="dropdown-item filter-btn" href="#" data-filter="incomplete">Incomplete Tasks</a></li>
           <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item text-danger" href="#" onclick="clearAll()">Clear All Tasks</a></li>
-          <li><a class="dropdown-item text-danger" href="#" onclick="clearCompleted()">Clear Completed Tasks</a></li>
+          <li><a class="dropdown-item text-danger" href="#" id="clearAllBtn">Clear All Tasks</a></li>
+          <li><a class="dropdown-item text-danger" href="#" id="clearCompletedBtn">Clear Completed Tasks</a></li>
         </ul>
       </div>
 
-      <!-- Counter -->
       <div class="counter mt-3" id="counter">0 of 0 tasks completed</div>
     </div>
   </div>
@@ -240,132 +208,202 @@
   <!-- JavaScript -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    const taskInput = document.getElementById("taskInput");
-    const dueDate = document.getElementById("dueDate");
-    const priority = document.getElementById("priority");
-    const taskBody = document.getElementById("taskBody");
-    const counter = document.getElementById("counter");
-    const category = document.getElementById("category");
-    const searchInput = document.getElementById("searchInput");
-    const themeToggle = document.getElementById("themeToggle");
+    document.addEventListener('DOMContentLoaded', function() {
+      // DOM Elements
+      const taskInput = document.getElementById('taskInput');
+      const dueDate = document.getElementById('dueDate');
+      const priority = document.getElementById('priority');
+      const category = document.getElementById('category');
+      const taskBody = document.getElementById('taskBody');
+      const counter = document.getElementById('counter');
+      const searchInput = document.getElementById('searchInput');
+      const addTaskBtn = document.getElementById('addTaskBtn');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+      const clearCompletedBtn = document.getElementById('clearCompletedBtn');
+      const filterButtons = document.querySelectorAll('.filter-btn');
 
-    if (localStorage.getItem("theme") === "dark") {
-      document.body.classList.add("dark-mode");
-      themeToggle.textContent = "☀️";
-    }
+      // Set default date to today
+      dueDate.valueAsDate = new Date();
 
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      if (document.body.classList.contains("dark-mode")) {
-        localStorage.setItem("theme", "dark");
-        themeToggle.textContent = "☀️";
-      } else {
-        localStorage.setItem("theme", "light");
-        themeToggle.textContent = "🌙";
+      // Load tasks when page loads
+      loadTasks();
+
+      // Event Listeners
+      addTaskBtn.addEventListener('click', addTask);
+      clearAllBtn.addEventListener('click', clearAll);
+      clearCompletedBtn.addEventListener('click', clearCompleted);
+      searchInput.addEventListener('input', searchTasks);
+      
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          filterTasks(this.dataset.filter);
+        });
+      });
+
+      // Add task function
+      function addTask() {
+        const taskText = taskInput.value.trim();
+        if (!taskText) {
+          alert('Please enter a task');
+          return;
+        }
+
+        const newTask = {
+          id: Date.now(),
+          text: taskText,
+          dueDate: dueDate.value || 'N/A',
+          priority: priority.value,
+          category: category.value,
+          completed: false
+        };
+
+        createTaskRow(newTask);
+        saveTasks();
+        
+        // Reset form
+        taskInput.value = '';
+        dueDate.valueAsDate = new Date();
+        priority.value = 'low';
+        category.value = 'health';
+      }
+
+      // Create task row in table
+      function createTaskRow(task) {
+        const row = document.createElement('tr');
+        row.dataset.id = task.id;
+        if (task.completed) row.classList.add('completed');
+
+        row.innerHTML = `
+          <td><input type="checkbox" ${task.completed ? 'checked' : ''}></td>
+          <td><strong class="priority-${task.priority}">${task.text}</strong></td>
+          <td>${task.dueDate}</td>
+          <td>${task.priority}</td>
+          <td>${task.category}</td>
+          <td>
+            <button class="btn btn-sm btn-warning me-1 edit-btn">Edit</button>
+            <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+          </td>
+        `;
+
+        // Add event listeners to new elements
+        const checkbox = row.querySelector('input[type="checkbox"]');
+        const editBtn = row.querySelector('.edit-btn');
+        const deleteBtn = row.querySelector('.delete-btn');
+
+        checkbox.addEventListener('change', function() {
+          row.classList.toggle('completed');
+          updateCounter();
+          saveTasks();
+        });
+
+        editBtn.addEventListener('click', function() {
+          editTask(row, task);
+        });
+
+        deleteBtn.addEventListener('click', function() {
+          if (confirm('Are you sure you want to delete this task?')) {
+            row.remove();
+            updateCounter();
+            saveTasks();
+          }
+        });
+
+        taskBody.appendChild(row);
+        updateCounter();
+      }
+
+      // Edit task function
+      function editTask(row, task) {
+        taskInput.value = task.text;
+        dueDate.value = task.dueDate === 'N/A' ? '' : task.dueDate;
+        priority.value = task.priority;
+        category.value = task.category;
+        
+        // Focus the input field
+        taskInput.focus();
+        
+        // Remove the old task
+        row.remove();
+        updateCounter();
+      }
+
+      // Save tasks to localStorage
+      function saveTasks() {
+        const tasks = [];
+        document.querySelectorAll('#taskBody tr').forEach(row => {
+          tasks.push({
+            id: parseInt(row.dataset.id),
+            text: row.querySelector('td:nth-child(2) strong').textContent,
+            dueDate: row.querySelector('td:nth-child(3)').textContent,
+            priority: row.querySelector('td:nth-child(4)').textContent,
+            category: row.querySelector('td:nth-child(5)').textContent,
+            completed: row.classList.contains('completed')
+          });
+        });
+        localStorage.setItem('todoTasks', JSON.stringify(tasks));
+      }
+
+      // Load tasks from localStorage
+      function loadTasks() {
+        const savedTasks = localStorage.getItem('todoTasks');
+        if (savedTasks) {
+          const tasks = JSON.parse(savedTasks);
+          tasks.forEach(task => createTaskRow(task));
+        }
+      }
+
+      // Clear all tasks
+      function clearAll() {
+        if (taskBody.children.length === 0 || confirm('Are you sure you want to delete ALL tasks?')) {
+          taskBody.innerHTML = '';
+          localStorage.removeItem('todoTasks');
+          updateCounter();
+        }
+      }
+
+      // Clear completed tasks
+      function clearCompleted() {
+        const completedTasks = document.querySelectorAll('#taskBody tr.completed');
+        if (completedTasks.length === 0 || confirm(`Are you sure you want to delete ${completedTasks.length} completed tasks?`)) {
+          completedTasks.forEach(task => task.remove());
+          saveTasks();
+          updateCounter();
+        }
+      }
+
+      // Update task counter
+      function updateCounter() {
+        const total = taskBody.children.length;
+        const completed = document.querySelectorAll('#taskBody tr.completed').length;
+        counter.textContent = `${completed} of ${total} tasks completed`;
+      }
+
+      // Search tasks
+      function searchTasks() {
+        const term = searchInput.value.toLowerCase();
+        document.querySelectorAll('#taskBody tr').forEach(row => {
+          const taskText = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+          row.style.display = taskText.includes(term) ? '' : 'none';
+        });
+      }
+
+      // Filter tasks
+      function filterTasks(filterType) {
+        document.querySelectorAll('#taskBody tr').forEach(row => {
+          switch(filterType) {
+            case 'all':
+              row.style.display = '';
+              break;
+            case 'completed':
+              row.style.display = row.classList.contains('completed') ? '' : 'none';
+              break;
+            case 'incomplete':
+              row.style.display = !row.classList.contains('completed') ? '' : 'none';
+              break;
+          }
+        });
       }
     });
-
-    function updateCounter() {
-      const total = taskBody.children.length;
-      const completed = document.querySelectorAll("#taskBody tr.completed").length;
-      counter.textContent = `${completed} of ${total} tasks completed`;
-    }
-
-    function addTask(button) {
-      if (taskInput.value.trim() === "") return alert("Enter a task");
-
-      const tr = document.createElement("tr");
-
-      const checkboxTd = document.createElement("td");
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.onchange = () => {
-        tr.classList.toggle("completed");
-        updateCounter();
-      };
-      checkboxTd.appendChild(checkbox);
-
-      const taskTd = document.createElement("td");
-      taskTd.innerHTML = `<strong class="priority-${priority.value}">${taskInput.value}</strong>`;
-
-      const dueTd = document.createElement("td");
-      dueTd.textContent = dueDate.value || "N/A";
-
-      const priorityTd = document.createElement("td");
-      priorityTd.textContent = priority.value;
-
-      const categoryTd = document.createElement("td");
-      categoryTd.textContent = category.value;
-
-      const actionsTd = document.createElement("td");
-      const editBtn = document.createElement("button");
-      editBtn.textContent = "Edit";
-      editBtn.className = "btn btn-sm btn-warning me-1";
-      editBtn.onclick = () => {
-        taskInput.value = taskTd.textContent;
-        taskBody.removeChild(tr);
-        updateCounter();
-      };
-      const deleteBtn = document.createElement("button");
-      deleteBtn.textContent = "Delete";
-      deleteBtn.className = "btn btn-sm btn-danger";
-      deleteBtn.onclick = () => {
-        taskBody.removeChild(tr);
-        updateCounter();
-      };
-      actionsTd.append(editBtn, deleteBtn);
-
-      tr.setAttribute("data-task", taskInput.value.toLowerCase());
-      tr.append(checkboxTd, taskTd, dueTd, priorityTd, categoryTd, actionsTd);
-      taskBody.appendChild(tr);
-
-      taskInput.value = "";
-      dueDate.value = "";
-      priority.value = "low";
-      category.value = "health";
-
-      updateCounter();
-    }
-
-    function clearAll() {
-      taskBody.innerHTML = "";
-      updateCounter();
-    }
-
-    function clearCompleted() {
-      document.querySelectorAll("#taskBody tr.completed").forEach(task => task.remove());
-      updateCounter();
-    }
-
-    function searchTasks() {
-      const term = searchInput.value.toLowerCase();
-      const tasks = taskBody.querySelectorAll("tr");
-      tasks.forEach(task => {
-        const text = task.getAttribute("data-task") || "";
-        task.style.display = text.includes(term) ? "" : "none";
-      });
-    }
-
-    function filterTasks(filterType) {
-      const tasks = taskBody.querySelectorAll("tr");
-      
-      tasks.forEach(task => {
-        switch(filterType) {
-          case 'all':
-            task.style.display = "";
-            break;
-          case 'completed':
-            task.style.display = task.classList.contains("completed") ? "" : "none";
-            break;
-          case 'incomplete':
-            task.style.display = !task.classList.contains("completed") ? "" : "none";
-            break;
-        }
-      });
-      
-      updateCounter();
-    }
   </script>
-
 </body>
 </html>
